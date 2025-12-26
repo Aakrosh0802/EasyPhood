@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EASYPHOOD – Instant Gourmet Meals | Ready in 3 Minutes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Chef-crafted instant meals delivered fresh. Choose from veg, non-veg & snacks. Ready in 3-5 minutes. No preservatives. Order now!" />
+  <meta name="keywords" content="instant food, ready to eat, quick meals, easyphood, 3 minute meals" />
+  <meta property="og:title" content="EASYPHOOD - Instant Gourmet Meals" />
+  <meta property="og:description" content="Restaurant-quality meals ready in 3 minutes. No cooking skills required." />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="index, follow" />
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-dark: #050816;
+      --accent: #f97316;
+      --accent-soft: rgba(249,115,22,0.18);
+    }
+    html, body {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: radial-gradient(circle at top left, #1f2937 0, #020617 45%, #000 100%);
+      color: #f9fafb;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    }
+    /* Glass card */
+    .glass {
+      background: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(15,23,42,0.6));
+      border: 1px solid rgba(148,163,184,0.25);
+      box-shadow:
+        0 18px 45px rgba(15,23,42,0.8),
+        0 0 0 1px rgba(15,23,42,0.7) inset;
+      backdrop-filter: blur(22px);
+    }
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(255,255,255,0.35), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .btn-primary:hover::after {
+      opacity: 1;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+    .pill {
+      background: linear-gradient(90deg, rgba(248,250,252,0.08), rgba(148,163,184,0.2));
+      border: 1px solid rgba(148,163,184,0.45);
+      box-shadow: 0 10px 30px rgba(15,23,42,0.55);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 10% 0%, rgba(248,250,252,0.12) 0, transparent 50%),
+                  radial-gradient(circle at 90% 10%, rgba(249,115,22,0.28) 0, transparent 55%),
+                  radial-gradient(circle at 50% 100%, rgba(56,189,248,0.18) 0, transparent 60%);
+    }
+    .badge-dot {
+      box-shadow: 0 0 20px rgba(190,242,100,0.8);
+    }
+    .card-hover {
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 60px rgba(15,23,42,0.9);
+      border-color: rgba(249,115,22,0.7);
+      background: radial-gradient(circle at top left, rgba(249,115,22,0.22), rgba(15,23,42,0.9));
+    }
+    .floating {
+      animation: float 5s ease-in-out infinite;
+    }
+    .floating-delayed {
+      animation: float 6.5s ease-in-out infinite;
+      animation-delay: 1.4s;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: all 0.7s ease-out;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(148,163,184,0.45), transparent);
+    }
+    .category-pill {
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.45);
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    }
+    .category-pill.active {
+      background: radial-gradient(circle at top left, rgba(249,115,22,0.32), rgba(15,23,42,0.95));
+      border-color: rgba(249,115,22,0.9);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 35px rgba(15,23,42,0.9);
+    }
+    .shadow-soft {
+      box-shadow: 0 18px 40px rgba(15,23,42,0.75);
+    }
+    .bg-grid {
+      background-image: linear-gradient(rgba(148,163,184,0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at top, black 0, transparent 70%);
+      opacity: 0.4;
+    }
+    @media (max-width: 640px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* New styles for enhanced features */
+    .cart-counter {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ef4444;
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    .mobile-menu {
+      transform: translateY(-100%);
+      transition: transform 0.3s ease;
+    }
+    .mobile-menu.open {
+      transform: translateY(0);
+    }
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quantity-selector button {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(148,163,184,0.45);
+      background: rgba(15,23,42,0.9);
+      color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(34,197,94,0.9);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+    }
+    .notification.show {
+      transform: translateX(0);
+    }
+    .loading-spinner {
+      border: 2px solid rgba(148,163,184,0.3);
+      border-top: 2px solid #f97316;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .out-of-stock {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .testimonial-card {
+      background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(15,23,42,0.7));
+      border: 1px solid rgba(148,163,184,0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-50 antialiased">
+  <!-- Background grid -->
+  <div class="fixed inset-0 -z-10 overflow-hidden">
+    <div class="bg-grid absolute inset-[-1px]"></div>
+  </div>
+
+  <!-- Notification -->
+  <div id="notification" class="notification">
+    <i class="fas fa-check-circle mr-2"></i>
+    <span id="notification-text"></span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2">
+        <div class="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-xl font-black text-slate-900 shadow-lg shadow-orange-500/40">
+          E
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-semibold tracking-tight">EASYPHOOD</span>
+            <span class="badge-dot h-1.5 w-1.5 rounded-full bg-lime-300"></span>
+          </div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-slate-400">
+            Instant • Ready to Eat
+          </p>
+        </div>
+      </div>
+      
+      <!-- Desktop Nav -->
+      <nav class="hidden items-center gap-8 text-sm font-medium text-slate-300 sm:flex">
+        <a href="#categories" class="hover:text-orange-300 transition-colors">Categories</a>
+        <a href="#how-it-works" class="hover:text-orange-300 transition-colors">How it works</a>
+        <a href="#menu" class="hover:text-orange-300 transition-colors">Menu</a>
+        <a href="#testimonials" class="hover:text-orange-300 transition-colors">Reviews</a>
+        <a href="#cta" class="hover:text-orange-300 transition-colors">Get App</a>
+      </nav>
+      
+      <div class="flex items-center gap-3">
+        <button class="hidden rounded-full border border-slate-600/70 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-200 shadow-sm hover:border-orange-500/70 hover:text-orange-100 sm:inline-flex">
+          <i class="fas fa-user mr-2"></i>Login
+        </button>
+        
+        <!-- Cart Icon -->
+        <button id="cart-btn" class="relative inline-flex items-center rounded-full border border-slate-600/70 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-200 shadow-sm hover:border-orange-500/70 hover:text-orange-100">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cart-counter" class="cart-counter hidden">0</span>
+        </button>
+        
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="sm:hidden inline-flex items-center justify-center rounded-full border border-slate-600/70 bg-slate-900/70 p-2 text-slate-200 hover:text-orange-100">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed left-0 right-0 top-16 z-30 border-b border-slate-800/80 bg-slate-900/95 backdrop-blur-xl px-4 py-4 sm:hidden">
+      <nav class="flex flex-col gap-4 text-sm font-medium text-slate-300">
+        <a href="#categories" class="py-2 hover:text-orange-300 transition-colors">Categories</a>
+        <a href="#how-it-works" class="py-2 hover:text-orange-300 transition-colors">How it works</a>
+        <a href="#menu" class="py-2 hover:text-orange-300 transition-colors">Menu</a>
+        <a href="#testimonials" class="py-2 hover:text-orange-300 transition-colors">Reviews</a>
+        <a href="#cta" class="py-2 hover:text-orange-300 transition-colors">Get App</a>
+        <button class="mt-2 w-full rounded-full bg-orange-500 px-4 py-2 text-sm font-semibold text-slate-900">
+          <i class="fas fa-shopping-cart mr-2"></i>View Cart
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pt-16">
+    <section class="hero-gradient hero-grid grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <!-- Hero content -->
+      <div class="space-y-6 fade-up">
+        <div class="inline-flex items-center gap-2 rounded-full border border-orange-500/40 bg-slate-900/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.25em] text-orange-200 shadow-soft">
+          <span class="h-1.5 w-1.5 rounded-full bg-lime-300 badge-dot"></span>
+          Fresh in 3 minutes • No chef needed
+        </div>
+        <h1 class="text-balance text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
+          Ready-to-eat happiness, <span class="bg-gradient-to-r from-orange-300 via-amber-200 to-amber-400 bg-clip-text text-transparent">right now.</span>
+        </h1>
+        <p class="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          EASYPHOOD brings chef-crafted <span class="font-semibold text-orange-200">veg</span>,
+          <span class="font-semibold text-orange-200">non-veg</span>, and <span class="font-semibold text-orange-200">snacks</span>
+          to your plate in minutes. No prep, no mess—just heat, eat, and repeat.
+        </p>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div class="flex gap-3">
+            <a href="#menu" class="btn-primary inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-lg shadow-orange-500/40 transition hover:bg-orange-400">
+              <i class="fas fa-utensils mr-1"></i>Browse Instant Menu
+            </a>
+            <a href="#how-it-works" class="inline-flex items-center gap-2 rounded-full border border-slate-600/70 bg-slate-900/60 px-4 py-2 text-xs font-medium text-slate-100 shadow-sm hover:border-orange-400/80 hover:text-orange-100">
+              <i class="fas fa-play-circle mr-1"></i>How it works
+            </a>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-300">
+            <div class="flex -space-x-2">
+              <div class="h-7 w-7 rounded-full border border-slate-900 bg-gradient-to-br from-orange-500 to-amber-300 shadow-md"></div>
+              <div class="h-7 w-7 rounded-full border border-slate-900 bg-gradient-to-br from-sky-400 to-sky-200 shadow-md"></div>
+              <div class="h-7 w-7 rounded-full border border-slate-900 bg-gradient-to-br from-emerald-400 to-lime-300 shadow-md"></div>
+            </div>
+            <span class="text-[11px] leading-tight">
+              Trusted by <span class="font-semibold text-orange-200">50,000+</span> late-night foodies
+            </span>
+          </div>
+        </div>
+        <dl class="mt-4 grid max-w-lg grid-cols-3 gap-3 text-xs text-slate-300">
+          <div class="pill flex flex-col rounded-xl px-3 py-2">
+            <dt class="text-[10px] uppercase tracking-[0.2em] text-slate-400">Prep time</dt>
+            <dd class="text-sm font-semibold text-orange-200">3–5 mins</dd>
+          </div>
+          <div class="pill flex flex-col rounded-xl px-3 py-2">
+            <dt class="text-[10px] uppercase tracking-[0.2em] text-slate-400">Shelf life</dt>
+            <dd class="text-sm font-semibold text-orange-200">Up to 12 months</dd>
+          </div>
+          <div class="pill flex flex-col rounded-xl px-3 py-2">
+            <dt class="text-[10px] uppercase tracking-[0.2em] text-slate-400">Preservatives</dt>
+            <dd class="text-sm font-semibold text-orange-200">0% added</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Hero visual -->
+      <div class="relative fade-up">
+        <div class="glass shadow-soft relative overflow-hidden rounded-3xl border border-slate-700/80 px-4 pt-4 pb-5 sm:px-6 lg:px-7">
+          <div class="absolute -left-24 -top-24 h-40 w-40 rounded-full bg-orange-500/20 blur-3xl"></div>
+          <div class="absolute -right-20 bottom-0 h-40 w-40 rounded-full bg-sky-400/20 blur-3xl"></div>
+
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.22em] text-orange-300/90">
+                Instant Meal Snapshot
+              </p>
+              <h2 class="mt-1 text-lg font-semibold text-slate-50">Paneer Power Bowl</h2>
+              <p class="mt-1 text-xs text-slate-300">
+                High-protein paneer, herbed rice & roasted veggies—ready in 4 minutes.
+              </p>
+            </div>
+            <div class="rounded-full bg-slate-900/80 px-2.5 py-1 text-[11px] font-medium text-lime-200 border border-lime-300/40">
+              <span class="inline-flex h-1.5 w-1.5 rounded-full bg-lime-300 mr-1.5"></span>
+              In Stock
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-[1.1fr,0.9fr] gap-3 sm:gap-4 items-center">
+            <!-- Plate -->
+            <div class="relative">
+              <div class="floating relative flex items-center justify-center">
+                <div class="h-36 w-36 sm:h-40 sm:w-40 rounded-full bg-gradient-to-br from-slate-200 via-slate-50 to-slate-200 shadow-[0_18px_45px_rgba(15,23,42,1)] border border-slate-300/90 flex items-center justify-center">
+                  <div class="h-26 w-26 sm:h-28 sm:w-28 rounded-[42%] bg-gradient-to-br from-orange-500 via-amber-300 to-emerald-400 shadow-inner border border-orange-100/80 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_10%,rgba(255,255,255,0.7),transparent_55%),radial-gradient(circle_at_80%_70%,rgba(255,237,213,0.7),transparent_60%)] mix-blend-screen opacity-80"></div>
+                    <div class="absolute -bottom-1 left-1/2 h-6 w-12 -translate-x-1/2 rounded-t-full bg-orange-900/40 blur-md"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="floating-delayed absolute -bottom-1 right-0 rounded-full bg-slate-900/90 px-2 py-1 text-[10px] font-medium text-slate-100 border border-slate-600/80 shadow-lg">
+                <i class="fas fa-fire mr-1"></i>Heat • Tear • Eat
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-3 py-2">
+                <span class="text-[11px] uppercase tracking-[0.16em] text-slate-400">Calories</span>
+                <span class="text-sm font-semibold text-orange-200">420 kcal</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-3 py-2">
+                <span class="text-[11px] uppercase tracking-[0.16em] text-slate-400">Protein</span>
+                <span class="text-sm font-semibold text-orange-200">24 g</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-3 py-2">
+                <span class="text-[11px] uppercase tracking-[0.16em] text-slate-400">Heat time</span>
+                <span class="text-sm font-semibold text-lime-200"><i class="fas fa-clock mr-1"></i>04:00 min</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between text-[11px] text-slate-300">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-200 border border-emerald-400/40">
+                <i class="fas fa-leaf mr-1"></i>100% Veg
+              </span>
+              <span class="inline-flex rounded-full bg-orange-500/10 px-2 py-0.5 text-[10px] font-semibold text-orange-200 border border-orange-400/40">
+                <i class="fas fa-award mr-1"></i>Chef Crafted
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="flex -space-x-2">
+                <span class="h-5 w-5 rounded-full bg-slate-700 border border-slate-500"></span>
+                <span class="h-5 w-5 rounded-full bg-slate-700 border border-slate-500"></span>
+              </span>
+              <span><i class="fas fa-star text-amber-400"></i> 4.8 rating • 2.3k reviews</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider my-10"></div>
+
+    <!-- Categories -->
+    <section id="categories" class="space-y-6 fade-up">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.24em] text-orange-300">Explore</p>
+          <h2 class="text-xl font-semibold text-slate-50 sm:text-2xl">Meals for every mood</h2>
+          <p class="mt-1 max-w-md text-xs text-slate-300 sm:text-sm">
+            Choose from comforting veg classics, indulgent non-veg delights, or crisp, craveable snacks.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px] font-medium">
+          <button data-category="veg" class="category-pill active rounded-full px-3 py-1.5 text-slate-100">
+            <i class="fas fa-leaf mr-1"></i>Veg
+          </button>
+          <button data-category="nonveg" class="category-pill rounded-full px-3 py-1.5 text-slate-100">
+            <i class="fas fa-drumstick-bite mr-1"></i>Non-Veg
+          </button>
+          <button data-category="snacks" class="category-pill rounded-full px-3 py-1.5 text-slate-100">
+            <i class="fas fa-pizza-slice mr-1"></i>Snacks
+          </button>
+        </div>
+      </div>
+
+      <div id="category-cards" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="mt-14 space-y-6 fade-up">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.24em] text-orange-300">Simple Flow</p>
+          <h2 class="text-xl font-semibold text-slate-50 sm:text-2xl">From pack to plate in 3 steps</h2>
+        </div>
+        <p class="max-w-sm text-xs text-slate-300 sm:text-sm">
+          Designed for busy weekdays, hostel nights, and last-minute guests. No chopping, no waiting.
+        </p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="glass card-hover rounded-2xl border border-slate-700/80 p-4">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-orange-500/10 text-xs font-semibold text-orange-200 border border-orange-400/50">
+              <i class="fas fa-shopping-basket"></i>
+            </span>
+            <span class="rounded-full bg-slate-900/90 px-2 py-0.5 text-[10px] text-slate-300">
+              Pick a crave
+            </span>
+          </div>
+          <h3 class="mt-3 text-sm font-semibold text-slate-50">Choose your meal</h3>
+          <p class="mt-1 text-xs text-slate-300">
+            Veg, non-veg or snack—filter by spice, calories, or cuisine. Add to cart in one tap.
+          </p>
+        </div>
+        <div class="glass card-hover rounded-2xl border border-slate-700/80 p-4">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-orange-500/10 text-xs font-semibold text-orange-200 border border-orange-400/50">
+              <i class="fas fa-fire"></i>
+            </span>
+            <span class="rounded-full bg-slate-900/90 px-2 py-0.5 text-[10px] text-slate-300">
+              Heat your way
+            </span>
+          </div>
+          <h3 class="mt-3 text-sm font-semibold text-slate-50">Heat in 3–5 minutes</h3>
+          <p class="mt-1 text-xs text-slate-300">
+            Microwave, pan, or hot water—our packs are optimized for quick, even heating.
+          </p>
+        </div>
+        <div class="glass card-hover rounded-2xl border border-slate-700/80 p-4">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-orange-500/10 text-xs font-semibold text-orange-200 border border-orange-400/50">
+              <i class="fas fa-utensils"></i>
+            </span>
+            <span class="rounded-full bg-slate-900/90 px-2 py-0.5 text-[10px] text-slate-300">
+              Enjoy instantly
+            </span>
+          </div>
+          <h3 class="mt-3 text-sm font-semibold text-slate-50">Plate & enjoy</h3>
+          <p class="mt-1 text-xs text-slate-300">
+            Restaurant-grade taste, consistent every time. Less dishes, more delight.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature menu -->
+    <section id="menu" class="mt-14 space-y-6 fade-up">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.24em] text-orange-300">Signature Picks</p>
+          <h2 class="text-xl font-semibold text-slate-50 sm:text-2xl">Best-sellers this week</h2>
+        </div>
+        <p class="max-w-sm text-xs text-slate-300 sm:text-sm">
+          Fast-selling instant meals people keep reordering for work, travel, and midnight cravings.
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Veg bestseller -->
+        <article class="glass card-hover flex flex-col justify-between rounded-2xl border border-slate-700/80 p-4 sm:p-5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-200">
+                  Veg Bestseller
+                </p>
+              </div>
+              <h3 class="mt-1 text-base font-semibold text-slate-50">Smoky Butter Paneer + Jeera Rice</h3>
+              <p class="mt-1 text-xs text-slate-300">
+                Rich makhani gravy with soft paneer and fragrant cumin rice—comfort in a bowl.
+              </p>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 px-3 py-1 text-right">
+              <p class="text-[10px] uppercase tracking-[0.18em] text-slate-400">Ready in</p>
+              <p class="text-sm font-semibold text-orange-200">
+                <i class="fas fa-clock mr-1"></i>4 min
+              </p>
+            </div>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-3 text-[11px] text-slate-300">
+            <span class="rounded-full bg-orange-500/10 px-2 py-0.5 font-medium text-orange-200 border border-orange-400/40">
+              <i class="fas fa-pepper-hot mr-1"></i>Medium Spice
+            </span>
+            <span class="rounded-full bg-slate-900/80 px-2 py-0.5">
+              <i class="fas fa-dumbbell mr-1"></i>22g Protein
+            </span>
+            <span class="rounded-full bg-slate-900/80 px-2 py-0.5">
+              <i class="fas fa-shield-alt mr-1"></i>0% Added Preservatives
+            </span>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="text-xs text-slate-200">
+              <span class="font-semibold text-orange-200 text-base mr-1">₹249</span>
+              <span class="text-[11px] line-through text-slate-500">₹299</span>
+              <span class="ml-2 rounded-full bg-lime-500/10 px-2 py-0.5 text-[10px] text-lime-200 border border-lime-400/40">
+                <i class="fas fa-tag mr-1"></i>Intro offer
+              </span>
+            </div>
+            <div class="quantity-selector">
+              <button class="qty-btn" data-action="minus" data-product="paneer-bowl">-</button>
+              <span class="qty-display" data-product="paneer-bowl">1</span>
+              <button class="qty-btn" data-action="plus" data-product="paneer-bowl">+</button>
+              <button class="btn-primary ml-2 inline-flex items-center gap-1 rounded-full bg-orange-500 px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-md shadow-orange-500/40 hover:bg-orange-400" onclick="addToCart('paneer-bowl', 'Smoky Butter Paneer', 249)">
+                <i class="fas fa-cart-plus"></i>Add
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Non-veg bestseller -->
+        <article class="glass card-hover flex flex-col justify-between rounded-2xl border border-slate-700/80 p-4 sm:p-5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-2 w-2 rounded-full bg-red-400"></span>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-red-200">
+                  Non-Veg Bestseller
+                </p>
+              </div>
+              <h3 class="mt-1 text-base font-semibold text-slate-50">Fiery Grilled Chicken + Herbed Rice</h3>
+              <p class="mt-1 text-xs text-slate-300">
+                Char-grilled chicken in peri-peri glaze with buttered herbs rice for a protein-packed fix.
+              </p>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 px-3 py-1 text-right">
+              <p class="text-[10px] uppercase tracking-[0.18em] text-slate-400">Ready in</p>
+              <p class="text-sm font-semibold text-orange-200">
+                <i class="fas fa-clock mr-1"></i>5 min
+              </p>
+            </div>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-3 text-[11px] text-slate-300">
+            <span class="rounded-full bg-orange-500/10 px-2 py-0.5 font-medium text-orange-200 border border-orange-400/40">
+              <i class="fas fa-fire mr-1"></i>High Protein
+            </span>
+            <span class="rounded-full bg-slate-900/80 px-2 py-0.5">
+              <i class="fas fa-dumbbell mr-1"></i>32g Protein
+            </span>
+            <span class="rounded-full bg-slate-900/80 px-2 py-0.5">
+              <i class="fas fa-glass-cheers mr-1"></i>Perfect with Coke
+            </span>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="text-xs text-slate-200">
+              <span class="font-semibold text-orange-200 text-base mr-1">₹289</span>
+              <span class="text-[11px] line-through text-slate-500">₹339</span>
+              <span class="ml-2 rounded-full bg-sky-500/10 px-2 py-0.5 text-[10px] text-sky-200 border border-sky-400/40">
+                <i class="fas fa-box mr-1"></i>Combo ready
+              </span>
+            </div>
+            <div class="quantity-selector">
+              <button class="qty-btn" data-action="minus" data-product="chicken-bowl">-</button>
+              <span class="qty-display" data-product="chicken-bowl">1</span>
+              <button class="qty-btn" data-action="plus" data-product="chicken-bowl">+</button>
+              <button class="btn-primary ml-2 inline-flex items-center gap-1 rounded-full bg-orange-500 px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-md shadow-orange-500/40 hover:bg-orange-400" onclick="addToCart('chicken-bowl', 'Fiery Grilled Chicken', 289)">
+                <i class="fas fa-cart-plus"></i>Add
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="mt-16 fade-up">
+      <div class="glass rounded-3xl border border-slate-700/80 p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-orange-300">What foodies say</p>
+          <h2 class="text-xl font-semibold text-slate-50 sm:text-2xl">Loved by 50,000+ customers</h2>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="testimonial-card rounded-xl p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="h-8 w-8 rounded-full bg-gradient-to-br from-orange-500 to-amber-400"></div>
+              <div>
+                <p class="text-sm font-semibold">Rahul S.</p>
+                <div class="text-[10px] text-amber-400">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300">"Perfect for hostel nights! The butter paneer tastes just like home. Ready before my Netflix episode starts."</p>
+          </div>
+          <div class="testimonial-card rounded-xl p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="h-8 w-8 rounded-full bg-gradient-to-br from-sky-400 to-sky-200"></div>
+              <div>
+                <p class="text-sm font-semibold">Priya M.</p>
+                <div class="text-[10px] text-amber-400">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300">"Lifesaver during work from home! Healthy, tasty, and zero effort. The chicken keema is my favorite."</p>
+          </div>
+          <div class="testimonial-card rounded-xl p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="h-8 w-8 rounded-full bg-gradient-to-br from-emerald-400 to-lime-300"></div>
+              <div>
+                <p class="text-sm font-semibold">Arjun K.</p>
+                <div class="text-[10px] text-amber-400">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300">"Great for after gym! High protein and ready in minutes. The packaging is super convenient too."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta" class="mt-16 fade-up">
+      <div class="glass relative overflow-hidden rounded-3xl border border-slate-700/80 px-5 py-7 sm:px-7 sm:py-8 lg:px-10">
+        <div class="absolute -left-20 top-0 h-48 w-48 rounded-full bg-orange-500/25 blur-3xl"></div>
+        <div class="absolute -right-20 bottom-0 h-48 w-48 rounded-full bg-sky-400/20 blur-3xl"></div>
+        <div class="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-md">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-orange-200">
+              <i class="fas fa-mobile-alt mr-1"></i>Download & Dine
+            </p>
+            <h2 class="mt-1 text-xl font-semibold text-slate-50 sm:text-2xl">
+              Turn every 3-minute break into a proper meal.
+            </h2>
+            <p class="mt-2 text-xs text-slate-300 sm:text-sm">
+              Get the EASYPHOOD app to reorder favorites in 10 seconds, track stock at home,
+              and discover new instant dishes personalised to your taste.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button class="btn-primary inline-flex items-center gap-2 rounded-full bg-slate-900/90 px-4 py-2 text-xs font-semibold text-slate-100 border border-slate-500/80 hover:border-orange-400/80">
+                <i class="fab fa-apple"></i>
+                <span class="text-left">
+                  <span class="block text-[9px] uppercase tracking-[0.16em] text-slate-400">Download on</span>
+                  <span>App Store</span>
+                </span>
+              </button>
+              <button class="btn-primary inline-flex items-center gap-2 rounded-full bg-slate-900/90 px-4 py-2 text-xs font-semibold text-slate-100 border border-slate-500/80 hover:border-orange-400/80">
+                <i class="fab fa-google-play"></i>
+                <span class="text-left">
+                  <span class="block text-[9px] uppercase tracking-[0.16em] text-slate-400">Get it on</span>
+                  <span>Play Store</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <form class="relative max-w-xs rounded-2xl border border-slate-700/80 bg-slate-950/60 px-4 py-4 text-xs shadow-soft">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-orange-200">
+              <i class="fas fa-rocket mr-1"></i>Early Access
+            </p>
+            <h3 class="mt-1 text-sm font-semibold text-slate-50">
+              Be first to taste new drops
+            </h3>
+            <p class="mt-1 text-[11px] text-slate-300">
+              Get exclusive launch offers and limited-edition instant meals in your city.
+            </p>
+            <label class="mt-3 block text-[11px] font-medium text-slate-200">
+              Email
+              <input type="email" required placeholder="you@example.com" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-orange-400 focus:outline-none">
+            </label>
+            <label class="mt-2 block text-[11px] font-medium text-slate-200">
+              City
+              <select class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-100 focus:border-orange-400 focus:outline-none">
+                <option>Bangalore</option>
+                <option>Mumbai</option>
+                <option>Delhi</option>
+                <option>Hyderabad</option>
+                <option>Pune</option>
+                <option>Chennai</option>
+              </select>
+            </label>
+            <button type="submit" class="btn-primary mt-3 w-full rounded-xl bg-orange-500 px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-md shadow-orange-500/40 hover:bg-orange-400">
+              <i class="fas fa-bell mr-1"></i>Notify me when you launch
+            </button>
+            <p class="mt-1 text-[10px] text-slate-400">
+              <i class="fas fa-lock mr-1"></i>No spam. Just hot food alerts.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/80 py-6 text-[11px] text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <p>© <span id="year"></span> EASYPHOOD. All rights reserved.</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#" class="hover:text-orange-300"><i class="fas fa-shield-alt mr-1"></i>Privacy</a>
+        <a href="#" class="hover:text-orange-300"><i class="fas fa-file-alt mr-1"></i>Terms</a>
+        <a href="#" class="hover:text-orange-300"><i class="fas fa-handshake mr-1"></i>Partner with us</a>
+        <span class="flex gap-3 text-sm">
+          <a href="#" class="hover:text-orange-300"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-orange-300"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-orange-300"><i class="fab fa-facebook"></i></a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Cart functionality
+    let cart = JSON.parse(localStorage.getItem('easyphood-cart')) || {};
+    
+    function updateCartCounter() {
+      const totalItems = Object.values(cart).reduce((sum, item) => sum + item.quantity, 0);
+      const counter = document.getElementById('cart-counter');
+      if (totalItems > 0) {
+        counter.textContent = totalItems;
+        counter.classList.remove('hidden');
+      } else {
+        counter.classList.add('hidden');
+      }
+    }
+    
+    function showNotification(message) {
+      const notification = document.getElementById('notification');
+      const text = document.getElementById('notification-text');
+      text.textContent = message;
+      notification.classList.add('show');
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+    
+    function addToCart(productId, productName, price) {
+      const qtyElement = document.querySelector(`.qty-display[data-product="${productId}"]`);
+      const quantity = parseInt(qtyElement.textContent);
+      
+      if (cart[productId]) {
+        cart[productId].quantity += quantity;
+      } else {
+        cart[productId] = {
+          name: productName,
+          price: price,
+          quantity: quantity
+        };
+      }
+      
+      localStorage.setItem('easyphood-cart', JSON.stringify(cart));
+      updateCartCounter();
+      showNotification(`${productName} added to cart!`);
+      
+      // Reset quantity to 1
+      qtyElement.textContent = '1';
+    }
+    
+    // Quantity selector buttons
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('qty-btn')) {
+        const action = e.target.dataset.action;
+        const productId = e.target.dataset.product;
+        const qtyElement = document.querySelector(`.qty-display[data-product="${productId}"]`);
+        let qty = parseInt(qtyElement.textContent);
+        
+        if (action === 'plus') {
+          qtyElement.textContent = qty + 1;
+        } else if (action === 'minus' && qty > 1) {
+          qtyElement.textContent = qty - 1;
+        }
+      }
+    });
+    
+    // Cart button click
+    document.getElementById('cart-btn').addEventListener('click', () => {
+      if (Object.keys(cart).length === 0) {
+        showNotification('Your cart is empty!');
+        return;
+      }
+      
+      let cartItems = Object.entries(cart).map(([id, item]) => 
+        `${item.name} - ${item.quantity} x ₹${item.price} = ₹${item.quantity * item.price}`
+      ).join('\\n');
+      
+      alert(`🛒 Your Cart:\\n\\n${cartItems}\\n\\nTotal: ₹${Object.values(cart).reduce((sum, item) => sum + (item.quantity * item.price), 0)}\\n\\nProceed to checkout?`);
+    });
+    
+    // Initialize cart counter
+    updateCartCounter();
+
+    // Category cards data
+    const categoryData = {
+      veg: [
+        {
+          id: 'spinach-pasta',
+          title: "Spinach Corn Pasta Bowl",
+          description: "Creamy spinach sauce, sweet corn and al-dente pasta in a single heat-and-eat bowl.",
+          tag: "Wholesome Veg",
+          time: "3 min",
+          badge: "Best for Work lunches",
+          price: 199,
+          rating: 4.6,
+          reviews: 892
+        },
+        {
+          id: 'dal-rice',
+          title: "Dal Tadka + Jeera Rice",
+          description: "Homestyle yellow dal with ghee tadka paired with aromatic cumin rice.",
+          tag: "Comfort Classic",
+          time: "4 min",
+          badge: "Tastes like home",
+          price: 179,
+          rating: 4.8,
+          reviews: 2156
+        },
+        {
+          id: 'schezwan-noodles',
+          title: "Veg Schezwan Noodles",
+          description: "Fiery Indo-Chinese noodles loaded with veggies for late-night binge sessions.",
+          tag: "Spicy & Fun",
+          time: "4 min",
+          badge: "Perfect for OTT nights",
+          price: 189,
+          rating: 4.5,
+          reviews: 1344
+        }
+      ],
+      nonveg: [
+        {
+          id: 'keema-pav',
+          title: "Chicken Keema Pav Pack",
+          description: "Spiced chicken keema with buttered pav, ready before the match starts.",
+          tag: "Game Night",
+          time: "3 min",
+          badge: "Crowd favourite",
+          price: 269,
+          rating: 4.7,
+          reviews: 1876
+        },
+        {
+          id: 'butter-chicken-biryani',
+          title: "Butter Chicken Biryani",
+          description: "Layers of basmati rice and rich butter chicken gravy in a single ready-to-heat tray.",
+          tag: "Indulgent",
+          time: "5 min",
+          badge: "Weekend special",
+          price: 329,
+          rating: 4.9,
+          reviews: 3421
+        },
+        {
+          id: 'mac-cheese-chicken',
+          title: "Smoked Chicken Mac & Cheese",
+          description: "Extra cheesy, loaded with smoked chicken chunks for that protein kick.",
+          tag: "Cheat Day",
+          time: "4 min",
+          badge: "Kids approved",
+          price: 299,
+          rating: 4.6,
+          reviews: 987
+        }
+      ],
+      snacks: [
+        {
+          id: 'potato-wedges',
+          title: "Masala Potato Wedges",
+          description: "Crispy outside, fluffy inside. Tossed in signature masala—air-fryer friendly.",
+          tag: "Snack Attack",
+          time: "8 min",
+          badge: "Party starter",
+          price: 149,
+          rating: 4.4,
+          reviews: 567
+        },
+        {
+          id: 'garlic-bread-bites',
+          title: "Cheesy Stuffed Garlic Bread Bites",
+          description: "Pull-apart bites oozing with cheese, perfect with your evening coffee.",
+          tag: "Cheesy Fix",
+          time: "6 min",
+          badge: "Most reordered",
+          price: 179,
+          rating: 4.8,
+          reviews: 2134
+        },
+        {
+          id: 'chicken-popcorn',
+          title: "Peri-Peri Chicken Popcorn",
+          description: "Crispy, juicy chicken pops coated in a fiery peri-peri mix.",
+          tag: "Bite Sized",
+          time: "7 min",
+          badge: "Great for sharing",
+          price: 219,
+          rating: 4.5,
+          reviews: 1456
+        }
+      ]
+    };
+
+    const container = document.getElementById("category-cards");
+    const buttons = document.querySelectorAll("[data-category]");
+
+    function renderCategory(cat) {
+      const items = categoryData[cat] || [];
+      container.innerHTML = items.map(item => `
+        <article class="glass card-hover flex flex-col rounded-2xl border border-slate-700/80 p-4 text-xs ${Math.random() > 0.8 ? 'out-of-stock' : ''}">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.19em] text-orange-200">${item.tag}</p>
+              <h3 class="mt-1 text-sm font-semibold text-slate-50">${item.title}</h3>
+              <p class="mt-1 text-[11px] text-slate-300">${item.description}</p>
+            </div>
+            <div class="rounded-xl bg-slate-900/90 px-2 py-1 text-right">
+              <p class="text-[9px] uppercase tracking-[0.18em] text-slate-500">Ready in</p>
+              <p class="text-[11px] font-semibold text-orange-200">
+                <i class="fas fa-clock mr-1"></i>${item.time}
+              </p>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="rounded-full bg-slate-900/90 px-2 py-1 text-[10px] text-slate-200 border border-slate-600/80">
+                ${item.badge}
+              </span>
+              <span class="text-[10px] text-amber-400">
+                <i class="fas fa-star"></i> ${item.rating} (${item.reviews})
+              </span>
+            </div>
+            <div class="quantity-selector">
+              <button class="qty-btn" data-action="minus" data-product="${item.id}">-</button>
+              <span class="qty-display" data-product="${item.id}">1</span>
+              <button class="qty-btn" data-action="plus" data-product="${item.id}">+</button>
+              <button class="btn-primary ml-2 inline-flex items-center gap-1 rounded-full bg-orange-500 px-3 py-1.5 text-[10px] font-semibold text-slate-900 shadow-md shadow-orange-500/40 hover:bg-orange-400" 
+                onclick="addToCart('${item.id}', '${item.title}', ${item.price})" ${Math.random() > 0.8 ? 'disabled' : ''}>
+                ${Math.random() > 0.8 ? '<i class="fas fa-ban mr-1"></i>Out of Stock' : '<i class="fas fa-cart-plus mr-1"></i>Quick Add'}
+              </button>
+            </div>
+          </div>
+          <div class="mt-2 text-[10px] text-orange-200 font-semibold">
+            ₹${item.price}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCategory(btn.dataset.category);
+      });
+    });
+
+    // Initial load
+    renderCategory("veg");
+
+    // Fade-up intersection observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+      });
+    });
+    
+    // Prevent actual form submission for demo
+    document.querySelector("#cta form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      showNotification("Thanks! We'll notify you when EASYPHOOD launches in your city.");
+      e.target.reset();
+    });
+    
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+    
+    // Add loading state for category switching
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        container.innerHTML = '<div class="col-span-full flex justify-center py-12"><div class="loading-spinner"></div></div>';
+        setTimeout(() => {
+          renderCategory(btn.dataset.category);
+        }, 300);
+      });
+    });
+  </script>
+</body>
+</html>
